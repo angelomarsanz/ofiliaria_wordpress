@@ -20,8 +20,8 @@ class InfocasasController extends Controller
      * Guarda un archivo XML de Infocasas en AWS S3.
      *
      * Esta rutina recibe la URL de un archivo XML generado en WordPress,
-     * lo lee y lo sube a un bucket de S3. Primero elimina cualquier
-     * archivo existente para la misma inmobiliaria.
+     * lo lee y lo sube a un bucket de S3, sobrescribiendo el archivo
+     * existente para la misma inmobiliaria.
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\JsonResponse
@@ -99,11 +99,19 @@ class InfocasasController extends Controller
                 ], 500);
             }
 
+            $urlArchivo = Storage::disk($disco)->url($rutaCompletaS3);
+            Log::info('Infocasas: Archivo XML guardado en S3.', [
+                'id_usuario_wordpress' => $idUsuario,
+                'ambiente' => $ambiente,
+                'url' => $urlArchivo,
+            ]);
+
             // 5. Devolver respuesta de éxito
             return response()->json([
                 'codigoRetorno' => 0,
                 'mensaje' => 'Archivo XML de Infocasas para el usuario ' . $idUsuario . ' guardado exitosamente en S3.',
                 'ruta' => $rutaCompletaS3,
+                'url' => $urlArchivo,
             ], 200);
 
         } catch (\Exception $e) {

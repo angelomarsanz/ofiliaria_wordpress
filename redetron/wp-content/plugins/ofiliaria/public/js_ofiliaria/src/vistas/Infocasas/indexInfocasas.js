@@ -79,6 +79,13 @@ export const indexInfocasas = () =>
                         {
                             // La respuesta de wp_send_json_* ya viene parseada por jQuery
                             console.log('Respuesta de crear_xml_infocasas:', response);
+                            if (response.success) {
+                                if (response.data.url_xml_s3) {
+                                    console.log('URL del XML de Infocasas para inmobiliaria ID ' + usuarioInfocasas.user_id + ':', response.data.url_xml_s3);
+                                } else {
+                                    console.warn('No se recibió la URL del XML de Infocasas para inmobiliaria ID ' + usuarioInfocasas.user_id + '.');
+                                }
+                            }
                             resolve(response);
                         },
                         error: function (jqXHR, textStatus, errorThrown) 

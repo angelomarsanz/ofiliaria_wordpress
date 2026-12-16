@@ -4557,6 +4557,11 @@ class Ofiliaria_Public {
 							// --- MODIFICADO: Se actualiza la estructura base con los datos finales ---
 							$base_response_data['publicaciones'] = $publicaciones;
 							$base_response_data['vector_publicaciones'] = $vector_publicaciones;
+							if (!empty($body['url'])) {
+								$base_response_data['url_xml_s3'] = $body['url'];
+							} else {
+								error_log('Ofiliaria Infocasas: Laravel no devolvió la URL del XML para el usuario ' . $id_usuario_infocasas);
+							}
 							wp_send_json_success(array_merge($base_response_data, ['message' => $body['mensaje']]));
 						} else {
 							$error_message = isset($body['mensaje']) ? $body['mensaje'] : 'Error desconocido al transferir el archivo a AWS.';
